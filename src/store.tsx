@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { seedProducts, categories as seedCategories, type Product, type Category } from '../shared/catalog';
 export const money = (n: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+export const frontendOnlyDemo = import.meta.env.PROD;
 export async function api<T = any>(path: string, options: RequestInit = {}): Promise<T> {
+  if (frontendOnlyDemo) throw new Error('This action is unavailable in the frontend demonstration.');
   const res = await fetch(`/api${path}`, { credentials: 'include', ...options, headers: { ...(options.body && !(options.body instanceof FormData) ? {'Content-Type':'application/json'} : {}), ...options.headers } });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || data.message || 'Something went wrong. Please try again.');
@@ -24,8 +26,8 @@ export function StoreProvider({children}:{children:ReactNode}) {
   const [cart,setCart]=useState<CartItem[]>(()=>saved('maxam-cart',[])), [wishlist,setWishlist]=useState<string[]>(()=>saved('maxam-wishlist',[]));
   const [cartOpen,setCartOpen]=useState(false), [toast,setToast]=useState('');
   const notify=(s:string)=>setToast(s);
-  async function reload(){try { const d=await api('/catalog');setProducts(d.products);setCategories(d.categories);setSettings(d.settings||{});setDemo(d.demo);setOnline(true); } catch {setOnline(false);}}
-  useEffect(()=>{reload();api('/auth/me').then(d=>{setUser(d.user);if(d.user?.wishlist)setWishlist(d.user.wishlist)}).catch(()=>{});},[]);
+  async function reload(){if(frontendOnlyDemo){setProducts(seedProducts);setCategories(seedCategories);setSettings({});setDemo(true);setOnline(false);return;}try { const d=await api('/catalog');setProducts(d.products);setCategories(d.categories);setSettings(d.settings||{});setDemo(d.demo);setOnline(true); } catch {setOnline(false);}}
+  useEffect(()=>{if(frontendOnlyDemo)return;void reload();api('/auth/me').then(d=>{setUser(d.user);if(d.user?.wishlist)setWishlist(d.user.wishlist)}).catch(()=>{});},[]);
   useEffect(()=>{localStorage.setItem('maxam-cart',JSON.stringify(cart))},[cart]);
   useEffect(()=>{localStorage.setItem('maxam-wishlist',JSON.stringify(wishlist))},[wishlist]);
   useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),4200);return()=>clearTimeout(t)},[toast]);

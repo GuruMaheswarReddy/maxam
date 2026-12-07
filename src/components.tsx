@@ -159,20 +159,21 @@ export function CartDrawer() {
 }
 
 export function Footer() {
-  const { settings, categories, notify } = useStore();
+  const { settings, categories, notify, online } = useStore();
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const content: Record<string, string> = settings.siteContent || {};
   async function subscribe(event: React.FormEvent) {
     event.preventDefault(); setBusy(true);
+    if (!online) { notify('Newsletter sign-up is unavailable in this frontend demonstration.'); setBusy(false); return; }
     try { await api('/newsletter', { method: 'POST', body: JSON.stringify({ email }) }); setDone(true); }
     catch (error) { notify((error as Error).message); }
     finally { setBusy(false); }
   }
   return <>
     <section className="newsletter"><div><span className="eyebrow">GOOD THINGS, IN YOUR INBOX.</span><h2>Be in the Maxam loop.</h2><p>New concepts, thoughtful ideas and a little something extra.</p></div><form onSubmit={subscribe}>
-      {done ? <p className="newsletter-success"><Check size={20}/>You&apos;re on the list. Welcome to Maxam.</p> : <><div className="newsletter-input"><input type="email" required aria-label="Email for newsletter" value={email} onChange={event => setEmail(event.target.value)} placeholder="Your email address"/><button disabled={busy} type="submit">{busy ? 'Joining…' : 'Count me in'}</button></div><small>By subscribing, you agree to our <Link to="/policies/privacy">privacy policy</Link>. Unsubscribe anytime.</small></>}
+      {done ? <p className="newsletter-success"><Check size={20}/>You&apos;re on the list. Welcome to Maxam.</p> : <><div className="newsletter-input"><input type="email" required aria-label="Email for newsletter" value={email} onChange={event => setEmail(event.target.value)} placeholder="Your email address" disabled={!online}/><button disabled={busy || !online} type="submit">{busy ? 'Joining…' : 'Count me in'}</button></div><small>{online ? <>By subscribing, you agree to our <Link to="/policies/privacy">privacy policy</Link>. Unsubscribe anytime.</> : 'Newsletter sign-up is disabled in this frontend demonstration.'}</small></>}
     </form></section>
     <footer><div className="footer-grid">
       <div className="footer-brand"><Logo/><p>{settings.footerText || 'Thoughtful essentials. Everyday joy.\nA little more you. A little more maxam.'}</p><span className="footer-origin">Designed for the way you live.</span></div>

@@ -58,7 +58,7 @@ export function WishlistPage() {
 export function ProductPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const { products, categories, cart, addCart, setCartOpen, notify } = useStore();
+  const { products, categories, cart, addCart, setCartOpen, notify, online } = useStore();
   const product = products.find(item => item.slug === slug);
   const [image, setImage] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -105,10 +105,10 @@ export function ProductPage() {
         <label>Quantity <input type="number" min="1" max={maxQuantity} value={quantity} onChange={event => setQuantity(Math.max(1, Math.min(maxQuantity, +event.target.value)))}/></label>
         <button className="button full" disabled={!product.stock} onClick={() => addCart(product, selectedColor, quantity)}>{product.stock ? 'Add to Cart' : 'Sold out'}</button>
         <button className="button full" disabled={!product.stock} onClick={buyNow}>Buy Now</button>
-        <form className="inline-form" onSubmit={async event => { event.preventDefault(); try { const result = await api('/delivery?pincode=' + pin); setDelivery(result.message || JSON.stringify(result)); } catch (error) { notify((error as Error).message); } }}>
+        {online ? <form className="inline-form" onSubmit={async event => { event.preventDefault(); try { const result = await api('/delivery?pincode=' + pin); setDelivery(result.message || JSON.stringify(result)); } catch (error) { notify((error as Error).message); } }}>
           <input placeholder="Delivery PIN code" pattern="[1-9][0-9]{5}" required value={pin} onChange={event => setPin(event.target.value)}/><button>Check</button>
-        </form>
-        <p role="status">{delivery}</p>
+        </form> : <p className="muted">Delivery checks are unavailable in this frontend demonstration.</p>}
+        {online && <p role="status">{delivery}</p>}
         {[
           ['Features', product.features.join(' · ')],
           ['Specifications', Object.entries(product.specs).map(([key, value]) => `${key}: ${value}`).join(' · ')],

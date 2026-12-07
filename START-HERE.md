@@ -9,3 +9,7 @@ Do not open `dist/index.html` using Live Server. The production bundle uses `/as
 To test the built application, run `npm run build`, then `npm start` and visit http://127.0.0.1:3001/. Express serves the built files, routes and API together.
 
 The default setup uses local demo storage. Live service credentials and production configuration belong in `.env`; see `.env.example`.
+
+## Frontend-only Vercel demonstration
+
+The Vercel deployment builds the Vite storefront into `dist` and serves only those static files. Production builds use the local sample catalog and checked-in images, so browsing does not require the Express API, MongoDB, or environment credentials. Account, order, support, delivery-check, newsletter, and payment services are unavailable in this frontend-only demo; no real payments can be processed. `vercel.json` sends direct page URLs and refreshes back to the SPA entry point.
