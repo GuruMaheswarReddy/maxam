@@ -1,10 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { backfillDemoImages, createStore, initialState } from '../server/store.js';
 import { defaultLogoUrl, demoProductImages, isGeneratedProductImage, seedProducts } from '../shared/catalog.js';
+
+test('all demo product images and responsive variants exist in public images', () => {
+  for (const product of seedProducts) {
+    assert.ok(product.images.length > 0, `${product.name} has no image`);
+    for (const image of product.images) {
+      assert.ok(image.startsWith('/images/'), `${product.name} image is not local: ${image}`);
+      const localPath = join(process.cwd(), 'public', image.slice(1).replaceAll('/', sep));
+      assert.ok(existsSync(localPath), `${product.name} image is missing: ${image}`);
+
+      if (image.startsWith('/images/products/') && image.endsWith('.webp')) {
+        const smallImage = image.replace(/\.webp$/, '-480.webp');
+        const smallPath = join(process.cwd(), 'public', smallImage.slice(1).replaceAll('/', sep));
+        assert.ok(existsSync(smallPath), `${product.name} responsive image is missing: ${smallImage}`);
+      }
+    }
+  }
+});
 
 test('image migration fills only known empty demo products and preserves merchant content', () => {
   const state = initialState();

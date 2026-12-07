@@ -10,6 +10,8 @@ To test the built application, run `npm run build`, then `npm start` and visit h
 
 The default setup uses local demo storage. Live service credentials and production configuration belong in `.env`; see `.env.example`.
 
+To preview the static production build without the API, run `npm run build` followed by `npm run preview`. Vite serves the output at http://127.0.0.1:4173/.
+
 ## Frontend-only Vercel demonstration
 
 The Vercel deployment builds the Vite storefront into `dist` and serves only those static files. Production builds use the local sample catalog and checked-in images, so browsing does not require the Express API, MongoDB, or environment credentials. Account, order, support, delivery-check, newsletter, and payment services are unavailable in this frontend-only demo; no real payments can be processed. `vercel.json` sends direct page URLs and refreshes back to the SPA entry point.
