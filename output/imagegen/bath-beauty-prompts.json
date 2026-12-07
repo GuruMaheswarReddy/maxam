@@ -1,0 +1,21 @@
+{
+  "generator": "Built-in image_gen",
+  "status": "AI-generated demo illustrations; not verified Maxam product photographs",
+  "images": [
+    {
+      "slug": "electric-toothbrush",
+      "prompt": "Use case: product-mockup. Create a high-resolution square 1:1 professional e-commerce studio photograph-style illustration for a DEMO electric toothbrush. A single slim matte charcoal polymer rechargeable sonic electric toothbrush, easy-grip cylindrical handle, simple two-mode control buttons without lettering, narrow neck and realistic small white bristle head, standing upright on a compact charcoal USB charging base. Warm off-white seamless premium background (#f7f6f3), soft studio daylight, subtle contact shadow, sharp realistic polymer texture, clean three-quarter front view, entire product visible with generous 15 percent margins. Minimalist understated design. Accurate functional object. No brand logos, no text, no watermark, no people, no collage. This is an illustrative concept, not an actual verified Maxam product.",
+      "source": "C:\\Users\\gurum\\.codex\\generated_images\\01a24f3b-4bba-71d1-b182-24867579ee19\\exec-51dd1cbc-f54b-4e36-a291-1d8a0c526a87.png"
+    },
+    {
+      "slug": "automatic-soap-dispenser",
+      "prompt": "Use case: product-mockup. Create a high-resolution square 1:1 professional e-commerce studio photograph-style illustration for a DEMO Automatic Soap Dispenser. One compact matte charcoal touch-free countertop soap dispenser: cylindrical refillable reservoir with visible removable top seam, short downward dispensing spout above an infrared sensor, simple rechargeable USB-C port discreetly on side. No hand, no dripping soap. Warm off-white seamless premium background (#f7f6f3), soft studio daylight, subtle contact shadow, sharp realistic polymer texture, elegant clean three-quarter front view, entire product visible with 15 percent margins. Minimalist understated functional design. No logos, text, watermark, people, props or collage. Illustrative concept, not verified Maxam photography.",
+      "source": "C:\\Users\\gurum\\.codex\\generated_images\\01a24f3b-4bba-71d1-b182-24867579ee19\\exec-46152bc4-b108-4c21-9ebb-9f7916f162a1.png"
+    },
+    {
+      "slug": "water-flosser",
+      "prompt": "Use case: product-mockup. Create a high-resolution square 1:1 professional e-commerce studio photograph-style illustration for a DEMO handheld Water Flosser oral irrigator. One upright compact cordless water flosser: matte charcoal ergonomic handle with restrained champagne-gold trim at neck, long slender transparent curved dental jet nozzle, simple power and pressure buttons, visible smoky translucent removable water tank integrated into lower body, discreet USB-C charging port. Warm off-white seamless premium background (#f7f6f3), soft studio daylight, subtle contact shadow, realistic fine polymer and water-reservoir texture, clean three-quarter front view, whole product visible with generous margins. No water spray, no people, no logos, no text, no watermark, no collage. Illustrative concept not a verified Maxam product.",
+      "source": "C:\\Users\\gurum\\.codex\\generated_images\\01a24f3b-4bba-71d1-b182-24867579ee19\\exec-166f7597-180b-4a08-a061-92a50a5c0e6c.png"
+    }
+  ]
+}

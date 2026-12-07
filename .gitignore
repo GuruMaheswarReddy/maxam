@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.data/
+coverage/
+*.log
+artifacts/
+.local/
+
+# Credentials and private key material
+*credentials*.json
+*secrets*.json
+*service-account*.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local temporary and OS-generated files
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*~
+.DS_Store
+Thumbs.db

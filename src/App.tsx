@@ -1,0 +1,9 @@
+import { lazy, Suspense, useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { CartDrawer, Footer, Header } from './components';
+import Home from './Home';
+import { CollectionPage, ProductPage, WishlistPage } from './ShopPages';
+import { AccountPage, CheckoutPage, InfoPage, SupportPage, TrackingPage } from './ServicePages';
+import { useStore } from './store';
+const Admin=lazy(()=>import('./Admin'));
+export default function App(){const {pathname}=useLocation();const {settings}=useStore();useEffect(()=>{window.scrollTo({top:0,behavior:'instant'})},[pathname]);useEffect(()=>{document.documentElement.style.setProperty('--ink',settings.primaryColor||'#303030');document.documentElement.style.setProperty('--gold',settings.secondaryColor||'#C9A24D');document.documentElement.style.setProperty('--font',settings.fontFamily||'Arial, Helvetica, sans-serif')},[settings]);if(pathname.startsWith('/admin'))return <Suspense fallback={<p className="loading">Opening store dashboard…</p>}><Admin/></Suspense>;return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main"><Routes><Route path="/" element={<Home/>}/><Route path="/collections/:slug" element={<CollectionPage/>}/><Route path="/products/:slug" element={<ProductPage/>}/><Route path="/wishlist" element={<WishlistPage/>}/><Route path="/account" element={<AccountPage/>}/><Route path="/reset-password" element={<AccountPage/>}/><Route path="/checkout" element={<CheckoutPage/>}/><Route path="/track-order" element={<TrackingPage/>}/><Route path="/support" element={<SupportPage/>}/><Route path="/our-story" element={<InfoPage type="story"/>}/><Route path="/stores" element={<InfoPage type="stores"/>}/><Route path="/policies/:slug" element={<InfoPage type="policy"/>}/><Route path="*" element={<InfoPage type="404"/>}/></Routes></main><Footer/><CartDrawer/></>}
